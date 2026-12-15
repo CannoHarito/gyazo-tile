@@ -13,6 +13,7 @@ import {
   trim,
   vals,
 } from "../browser/Image.ts";
+import { ImageStore } from "./store.ts";
 
 declare const $inputFile: HTMLInputElement & { type: "file" };
 declare const $canvasOut: HTMLCanvasElement;
@@ -284,28 +285,22 @@ const download = (blob: Blob, filename: string) => {
   a.click();
   URL.revokeObjectURL(url);
 };
-const readStoredFiles = async () => {
-  const dbs = await indexedDB.databases();
-  if (!dbs.some((db) => db.name === "inbox")) return;
-  const openRequest = indexedDB.open("inbox");
-  openRequest.onsuccess = () => {
-    const db = openRequest.result;
-    const transaction = db.transaction("inbox");
-    const store = transaction.objectStore("inbox");
-    const getRequest = store.getAll();
-    getRequest.onsuccess = () => {
-      const files = getRequest.result.map(({ file, name }) =>
-        (file && file instanceof Blob) ? new File([file], name || "blob") : null
-      ).filter((f) => !!f);
+const checkSharedImages = async () => {
+  try {
+    const files = await ImageStore.getAll();
+    if (files.length > 0) {
       getImageBitmaps(files).then((images) => handleImageBitmap(images));
-    };
-    transaction.oncomplete = () => {
-      db.close();
-      indexedDB.deleteDatabase("inbox");
       $canvasOut.scrollIntoView({ behavior: "smooth" });
-    };
-  };
+      await ImageStore.clear();
+    }
+  } catch (error) {
+    console.error("Failed to read images from indexedDB", error);
+    $formOutput.insertAdjacentText(
+      "afterend",
+      "Failed to read images from indexedDB.\n",
+    );
+  }
 };
-setTimeout(readStoredFiles, 400);
+setTimeout(checkSharedImages, 400);
 
 navigator.serviceWorker?.register("/sw.js");
