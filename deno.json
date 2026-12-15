@@ -19,5 +19,5 @@
     "jsx": "precompile",
     "jsxImportSource": "hono/jsx"
   },
-  "exclude": ["./public/*.svg", "./dist"]
+  "exclude": ["./public/*.svg", "./static"]
 }

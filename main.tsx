@@ -70,6 +70,8 @@ app.all("/logout", (c) => {
   const script = `
 localStorage.clear();
 navigator.serviceWorker?.getRegistrations().then(regs=>regs.forEach(reg=>reg.unregister()));
+indexedDB.deleteDatabase("InboxDB");
+indexedDB.deleteDatabase("inbox");
 `;
   return c.html(
     <Layout>
