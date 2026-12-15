@@ -3,8 +3,9 @@
   "specifiers": {
     "jsr:@brc-dd/iron@2": "2.0.0",
     "jsr:@cmd-johnson/oauth2-client@2": "2.0.0",
-    "jsr:@hono/hono@^4.12.10": "4.12.18",
+    "jsr:@hono/hono@^4.13.26": "4.13.26",
     "jsr:@std/encoding@^1.0.5": "1.0.10",
+    "npm:idb@^8.0.4": "8.0.4",
     "npm:uint8array-extras@^1.5.0": "1.5.0"
   },
   "jsr": {
@@ -20,14 +21,17 @@
         "jsr:@std/encoding"
       ]
     },
-    "@hono/hono@4.12.18": {
-      "integrity": "854fd0628abd7703a1583807f1ae8f99399604b9452b6a2a777fd3e097977b8c"
+    "@hono/hono@4.13.26": {
+      "integrity": "fa7bf567347084344a8bd3f974328e66e252b9e69e7e7007e610a50450eebae6"
     },
     "@std/encoding@1.0.10": {
       "integrity": "8783c6384a2d13abd5e9e87a7ae0520a30e9f56aeeaa3bdf910a3eaaf5c811a1"
     }
   },
   "npm": {
+    "idb@8.0.4": {
+      "integrity": "sha512-jd0ITCrN+Zah4J7R/Z2jnR3W7A4BXDAjmo62MwWuSjxCiueUAf7X5rbodEdidWzeknwXHmLpdZkoiiCppNi30Q=="
+    },
     "uint8array-extras@1.5.0": {
       "integrity": "sha512-rvKSBiC5zqCCiDZ9kAOszZcDvdAHwwIKJG33Ykj43OKcWsnmcBRL09YTU4nOeHZ8Y2a7l1MgTd08SBe9A8Qj6A=="
     }
@@ -36,7 +40,8 @@
     "dependencies": [
       "jsr:@brc-dd/iron@2",
       "jsr:@cmd-johnson/oauth2-client@2",
-      "jsr:@hono/hono@^4.12.10"
+      "jsr:@hono/hono@^4.13.26",
+      "npm:idb@^8.0.4"
     ]
   }
 }
